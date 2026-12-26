@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand background only. The Flutter SplashScreen draws the animated mark, so
+     the native launch window must not show a second icon/animation first. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/launch_splash_background" />
+</layer-list>

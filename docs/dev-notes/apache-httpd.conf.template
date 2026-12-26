@@ -1,0 +1,79 @@
+# GlassWeb Apache HTTP Server config template (minimal module set).
+# Placeholders (substitute with absolute paths; no trailing slashes):
+#   {{ROOTFS}}     rootfs directory passed as -d
+#   {{LOGS}}       logs directory
+#   {{TMP}}        tmp directory (pid, mutex files)
+#   {{SITE_DIR}}   document root (sites directory)
+#   {{MODULES_DIR}} nativeLibraryDir containing libhttpd.so / libmod_*.so
+#   {{APACHE_PORT}} listen port (127.0.0.1)
+#   {{PHP_PORT}}   php-fpm TCP port (127.0.0.1)
+
+ServerRoot "{{ROOTFS}}"
+ServerName localhost
+Listen 127.0.0.1:{{APACHE_PORT}}
+PidFile "{{TMP}}/httpd.pid"
+ErrorLog "{{LOGS}}/apache-error.log"
+LogLevel warn
+Mutex file:{{TMP}} default
+
+# --- modules (absolute paths into nativeLibraryDir) ---
+LoadModule mpm_worker_module "{{MODULES_DIR}}/libmod_mpm_worker.so"
+LoadModule unixd_module "{{MODULES_DIR}}/libmod_unixd.so"
+LoadModule authz_core_module "{{MODULES_DIR}}/libmod_authz_core.so"
+LoadModule authz_host_module "{{MODULES_DIR}}/libmod_authz_host.so"
+LoadModule authn_core_module "{{MODULES_DIR}}/libmod_authn_core.so"
+LoadModule mime_module "{{MODULES_DIR}}/libmod_mime.so"
+LoadModule dir_module "{{MODULES_DIR}}/libmod_dir.so"
+LoadModule autoindex_module "{{MODULES_DIR}}/libmod_autoindex.so"
+LoadModule log_config_module "{{MODULES_DIR}}/libmod_log_config.so"
+LoadModule proxy_module "{{MODULES_DIR}}/libmod_proxy.so"
+LoadModule proxy_fcgi_module "{{MODULES_DIR}}/libmod_proxy_fcgi.so"
+LoadModule alias_module "{{MODULES_DIR}}/libmod_alias.so"
+LoadModule env_module "{{MODULES_DIR}}/libmod_env.so"
+LoadModule setenvif_module "{{MODULES_DIR}}/libmod_setenvif.so"
+LoadModule headers_module "{{MODULES_DIR}}/libmod_headers.so"
+LoadModule negotiation_module "{{MODULES_DIR}}/libmod_negotiation.so"
+
+# No Termux mime.types data file is needed: use inline AddType only.
+TypesConfig /dev/null
+AddType text/html .html .htm .php
+AddType text/css .css
+AddType application/javascript .js .mjs
+AddType application/json .json
+AddType text/plain .txt .md
+AddType application/xml .xml
+AddType image/png .png
+AddType image/jpeg .jpg .jpeg
+AddType image/gif .gif
+AddType image/webp .webp
+AddType image/svg+xml .svg
+AddType image/x-icon .ico
+AddType font/woff .woff
+AddType font/woff2 .woff2
+AddType font/ttf .ttf
+AddType application/pdf .pdf
+AddType application/zip .zip
+AddType application/octet-stream .wasm .bin
+
+DocumentRoot "{{SITE_DIR}}"
+DirectoryIndex index.php index.html index.htm
+
+<Directory "{{SITE_DIR}}">
+    Options +Indexes +FollowSymLinks
+    AllowOverride None
+    Require all granted
+</Directory>
+
+LogFormat "%h %l %u %t \"%r\" %>s %b" glassweb
+CustomLog "{{LOGS}}/apache-access.log" glassweb
+
+# Forward *.php to PHP-FPM over FastCGI.
+# NOTE: SetHandler is used on purpose instead of ProxyPassMatch. With
+#   ProxyPassMatch .../index.php in DirectoryIndex, Apache 2.4.72 maps a
+#   directory request ("/subdir/") to its (missing) index.php and proxies it to
+#   PHP-FPM, which answers 404 "Primary script unknown" instead of showing the
+#   autoindex listing. SetHandler keeps mod_dir's existence check working:
+#   "/" -> index.php executed by PHP-FPM, "/subdir/" -> autoindex 200.
+<FilesMatch "\.php$">
+    SetHandler "proxy:fcgi://127.0.0.1:{{PHP_PORT}}"
+</FilesMatch>

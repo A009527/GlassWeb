@@ -1,0 +1,33 @@
+{
+  "version": "1.0.1",
+  "arch": "arm64-v8a",
+  "minAppVersion": "1.0.0",
+  "notes": "Data-only rootfs v1.0.1 for GlassWeb option A: nginx share data + MariaDB share files + rewritten mariadb-install-db script (Termux mariadb 13.1.2-2). Binaries ship as jniLibs.",
+  "criticalFiles": [
+    "share/nginx/mime.types",
+    "share/nginx/fastcgi_params",
+    "share/mariadb/english/errmsg.sys",
+    "share/mariadb/charsets/Index.xml",
+    "share/mariadb/mariadb_system_tables.sql"
+  ],
+  "components": [
+    {
+      "id": "mariadb-data",
+      "name": "MariaDB data",
+      "version": "13.1.2-2",
+      "url": "https://mirror.example.com/glassweb/rootfs/1.0.1/mariadb-data-13.1.2-2.tar.gz",
+      "sha256": "1b565b9c0f38ec979f0599a2f3ab9410f50520cae936b26975f5b28ec7827fea",
+      "size": 1527835,
+      "filename": "mariadb-data-13.1.2-2.tar.gz"
+    },
+    {
+      "id": "nginx-data",
+      "name": "Nginx data",
+      "version": "1.31.11",
+      "url": "https://mirror.example.com/glassweb/rootfs/1.0.1/nginx-data-1.31.11.tar.gz",
+      "sha256": "2d36c61bc640cb6a34a314d243ed5ebb231009dc2fa2363f1da63b49c83ab6f0",
+      "size": 5059,
+      "filename": "nginx-data-1.31.11.tar.gz"
+    }
+  ]
+}

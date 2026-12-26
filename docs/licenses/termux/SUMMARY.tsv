@@ -1,0 +1,43 @@
+package	version	homepage	license-hints
+nginx	1.31.11-1	https://www.nginx.org	MIT,ISC,MPL
+libandroid-glob	0.6-3	https://man7.org/linux/man-pages/man3/glob.3.html	MIT,ISC,MPL
+libcrypt	0.2-7	http://michael.dipperstein.com/crypt/	MIT,ISC,MPL
+openssl	1:4.1.1	https://www.openssl.org/	no copyright file in deb
+ca-certificates	1:2026.12.03	https://curl.se/docs/caextract.html	no copyright file in deb
+openssl3	3.6.5	https://www.openssl.org/	no copyright file in deb
+zlib	1.4	https://www.zlib.net/	MPL
+pcre2	10.50	https://pcre2project.github.io/pcre2/	BSD-3,BSD,MIT,ISC,MPL
+php-fpm	8.5.14	https://php.net	no copyright file in deb
+php	8.5.14	https://php.net	no copyright file in deb
+capstone	5.0.9	https://www.capstone-engine.org/	MIT,ISC,MPL
+libandroid-support	29-1	https://github.com/termux/libandroid-support	no copyright file in deb
+libbz2	1.0.8-8	http://www.bzip.org/	MIT,ISC,MPL
+libc++	30	https://libcxx.llvm.org/	no copyright file in deb
+libcurl	8.24.0-1	https://curl.se/	MIT,MPL
+libnghttp2	1.72.0	https://nghttp2.org/	MIT,MPL
+libnghttp3	1.20.0	https://nghttp2.org/nghttp3/	MIT,MPL
+libngtcp2	1.27.0	https://github.com/ngtcp2/ngtcp2	MIT,MPL
+libssh2	1.11.1-3	https://www.libssh2.org	MIT,ISC,MPL
+zstd	1.6.0	https://github.com/facebook/zstd	no copyright file in deb
+liblzma	5.8.5	https://tukaani.org/xz/	no copyright file in deb
+libffi	3.8.3	https://sourceware.org/libffi/	MIT,MPL
+libgmp	6.3.0-2	https://gmplib.org/	no copyright file in deb
+libiconv	1.19.1	https://www.gnu.org/software/libiconv/	no copyright file in deb
+libicu	79.1	http://site.icu-project.org/home	no copyright file in deb
+libresolv-wrapper	1.1.8	https://cwrap.org/resolv_wrapper.html	BSD,MIT,ISC,MPL
+resolv-conf	1.3-1	https://man7.org/linux/man-pages/man5/resolv.conf.5.html	no copyright file in deb
+libsqlite	3.55.0	https://www.sqlite.org	no copyright file in deb
+libxml2	2.15.4-1	https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home	MIT,MPL
+libxslt	1.1.45-1	http://xmlsoft.org/libxslt/	MIT,MPL
+libgcrypt	1.12.5	https://www.gnu.org/software/libgcrypt/	no copyright file in deb
+libgpg-error	1.61	https://www.gnupg.org/related_software/libgpg-error/	no copyright file in deb
+libzip	1.12.1-1	https://libzip.org/	MIT,ISC,MPL
+oniguruma	6.9.10-1	https://github.com/kkos/oniguruma	MIT,ISC,MPL
+readline	8.3.6	https://tiswww.case.edu/php/chet/readline/rltop.html	no copyright file in deb
+ncurses	6.6.20260307+really6.5.20250830	https://invisible-island.net/ncurses/	MIT,MPL
+tidy	5.9.14-next-3	http://www.html-tidy.org/	no copyright file in deb
+busybox	1.38.0-1	https://busybox.net/	no copyright file in deb
+libandroid-selinux	14.0.0.11-2	https://selinuxproject.org	no copyright file in deb
+mariadb	2:13.1.2-2	https://mariadb.org	no copyright file in deb
+libedit	20260512-3.1-0	https://thrysoee.dk/editline/	MIT,ISC,MPL
+liblz4	1.12.0	https://lz4.github.io/lz4/	no copyright file in deb
